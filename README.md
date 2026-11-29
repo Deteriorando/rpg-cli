@@ -122,7 +122,7 @@ que deseje implementar a qualquer momento.
 - [Sistema de itens](Document/core/Items.md): itens e propriedades
 - [Guia de comandos](Document/COMMANDS.md): como buildar e executar o jogo
 - [Guia de uso de IA](Document/IA.md): Guia de como usar IA no projeto. É
-Importante compreender como usar IA no projeto.
+Importante compreender como usar IA no projeto. `IMPORTANTE LER!`
 
 ### Como executar
 
