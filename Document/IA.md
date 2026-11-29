@@ -115,6 +115,23 @@ arquitetura do projeto:
 - A [Arquitetura](Arquitecture.md) continua verdadeira? Se não,
   ela deve ser atualizada.
 
+### 8. Pastas por comportamento ou feature
+
+- Cada **comportamento** do jogo tem a sua própria pasta (pacote). As
+  classes que participam daquele comportamento ficam juntas nela.
+- Cada **feature** também ganha uma pasta própria: tudo o que existe
+  só para aquela feature (classes, DTOs, exceções) fica dentro dela.
+- O critério de agrupamento é o **comportamento ou a feature**, não o
+  tipo de classe. Não junte todos os DTOs, exceções ou utilitários em
+  uma pasta só porque são do mesmo tipo.
+- Uma pasta não mistura comportamentos diferentes. Se ela começar a
+  acumular assuntos distintos, divida em subpastas por comportamento
+  ou feature.
+- O nome da pasta é claro e sem abreviação, e diz qual comportamento
+  ou feature ela agrupa.
+- As dependências entre pastas continuam respeitando a regra 7: o
+  `core` não importa `view`, `init` nem nada de fora dele.
+
 ### Sobre o escopo da revisão
 
 Revisar **não é** alterar por conta própria. Se, durante a revisão,
@@ -134,7 +151,7 @@ o achado** e só corrige se isso for pedido.
 5. **Compilar:** rodar `bash scripts/bash/build.sh`
    (veja o [Guia de comandos](COMMANDS.md)).
 6. **Documentar:** criar ou atualizar os `.md` necessários.
-7. **Revisar a arquitetura:** passar pela lista da regra 7.
+7. **Revisar a arquitetura:** passar pela lista das regras 7 e 8.
 8. **Relatar:** dizer o que foi feito e quais achados ficaram de
    fora.
 
@@ -148,6 +165,7 @@ o achado** e só corrige se isso for pedido.
 - [ ] Javadoc em todas as classes e métodos alterados.
 - [ ] `.md` criado ou atualizado, um por responsabilidade ou
   feature.
-- [ ] Arquivos relidos e enxutos.
+- [ ] Cada comportamento ou feature tem a sua própria pasta, com as
+  classes que pertencem a ela.
 - [ ] O projeto compila.
 - [ ] A arquitetura foi revisada e continua respeitada.
