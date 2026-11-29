@@ -2,7 +2,6 @@ package dete.org.view.terminal.tui.decision;
 
 import dete.org.view.terminal.tui.AnsiStyle.LineBuilder;
 import dete.org.view.terminal.tui.AnsiStyle.Rgb;
-import dete.org.view.terminal.tui.CombatPanelFrame;
 
 import java.util.List;
 

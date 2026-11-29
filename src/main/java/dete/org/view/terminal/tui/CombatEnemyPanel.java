@@ -2,6 +2,7 @@ package dete.org.view.terminal.tui;
 
 import dete.org.core.entity.entities.Enemy;
 import dete.org.view.terminal.tui.AnsiStyle.LineBuilder;
+import dete.org.view.terminal.tui.decision.CombatPanelFrame;
 import dete.org.view.terminal.tui.decision.CombatStatusPanels;
 
 import java.util.List;

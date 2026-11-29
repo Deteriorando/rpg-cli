@@ -20,7 +20,7 @@ public final class CombatPanelFrame {
 
     private static char boxH()  { return UTF8_OUTPUT ? '─' : '-'; }
 
-    static char boxV()  { return UTF8_OUTPUT ? '│' : '|'; }
+    public static char boxV()  { return UTF8_OUTPUT ? '│' : '|'; }
 
     public static String blankLine(int width, Rgb background) {
         LineBuilder lb = new LineBuilder();
@@ -28,19 +28,19 @@ public final class CombatPanelFrame {
         return lb.finish();
     }
 
-    static String buildOuterTopBorder(int frameWidth) {
+    public static String buildOuterTopBorder(int frameWidth) {
         LineBuilder lb = new LineBuilder();
         lb.append(boxTL() + AnsiStyle.repeat(boxH(), frameWidth - 2) + boxTR(), AnsiStyle.FG_BORDER, AnsiStyle.BG_OUTER);
         return lb.finish();
     }
 
-    static String buildOuterBottomBorder(int frameWidth) {
+    public static String buildOuterBottomBorder(int frameWidth) {
         LineBuilder lb = new LineBuilder();
         lb.append(boxBL() + AnsiStyle.repeat(boxH(), frameWidth - 2) + boxBR(), AnsiStyle.FG_BORDER, AnsiStyle.BG_OUTER);
         return lb.finish();
     }
 
-    static String buildOuterBlankRow(int frameWidth) {
+    public static String buildOuterBlankRow(int frameWidth) {
         LineBuilder lb = new LineBuilder();
         lb.append(String.valueOf(boxV()), AnsiStyle.FG_BORDER, AnsiStyle.BG_OUTER);
         lb.appendSpaces(frameWidth - 2, AnsiStyle.BG_OUTER);
@@ -67,8 +67,8 @@ public final class CombatPanelFrame {
                 AnsiStyle.FG_BORDER, AnsiStyle.BG_OUTER);
     }
 
-    static void appendFullPanel(List<String> out, String title, Rgb titleColor,
-                                        int width, List<String> body) {
+    public static void appendFullPanel(List<String> out, String title, Rgb titleColor,
+                                       int width, List<String> body) {
         out.add(fullPanelTop(title, titleColor, width));
         for (String row : body) {
             out.add(wrapFullPanelContent(row));
@@ -76,7 +76,7 @@ public final class CombatPanelFrame {
         out.add(fullPanelBottom(width));
     }
 
-    static String fullPanelTop(String title, Rgb titleColor, int width) {
+    public static String fullPanelTop(String title, Rgb titleColor, int width) {
         LineBuilder line = new LineBuilder();
         line.append(boxV() + " ", AnsiStyle.FG_BORDER, AnsiStyle.BG_OUTER);
         appendPanelTop(line, title, titleColor, width);
@@ -84,7 +84,7 @@ public final class CombatPanelFrame {
         return line.finish();
     }
 
-    static String fullPanelBottom(int width) {
+    public static String fullPanelBottom(int width) {
         LineBuilder line = new LineBuilder();
         line.append(boxV() + " ", AnsiStyle.FG_BORDER, AnsiStyle.BG_OUTER);
         appendPanelBottom(line, width);
@@ -92,7 +92,7 @@ public final class CombatPanelFrame {
         return line.finish();
     }
 
-    static String wrapFullPanelContent(String content) {
+    public static String wrapFullPanelContent(String content) {
         LineBuilder prefix = new LineBuilder();
         prefix.append(boxV() + " ", AnsiStyle.FG_BORDER, AnsiStyle.BG_OUTER);
         prefix.append("|", AnsiStyle.FG_BORDER, AnsiStyle.BG_OUTER);

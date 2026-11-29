@@ -1,10 +1,7 @@
 package dete.org.view.terminal.tui;
 
 import dete.org.core.inventory.Inventory.InventorySlot;
-import dete.org.view.terminal.tui.decision.DecisionActionScreen;
-import dete.org.view.terminal.tui.decision.DecisionCombatEndScreen;
-import dete.org.view.terminal.tui.decision.DecisionEnemyTurnScreen;
-import dete.org.view.terminal.tui.decision.DecisionInventoryScreen;
+import dete.org.view.terminal.tui.decision.*;
 
 import java.util.List;
 
