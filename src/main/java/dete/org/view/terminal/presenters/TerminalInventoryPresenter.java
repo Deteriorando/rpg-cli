@@ -18,7 +18,7 @@ public class TerminalInventoryPresenter implements InventoryPresenter {
 
     @Override
     public void presenterAskItemNumber() {
-        if (!CombatTuiController.isActive()) {
+        if (CombatTuiController.isActive()) {
             InventoryUI.askItemNumberMessage();
         }
     }

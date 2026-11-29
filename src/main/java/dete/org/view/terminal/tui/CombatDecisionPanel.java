@@ -36,8 +36,9 @@ final class CombatDecisionPanel {
                                               int totalRows) {
         // Linha 0: pergunta + aviso opcional
         LineBuilder promptRow = new LineBuilder();
-        String prompt = "  Qual sua acao nesta rodada?";
+        String prompt = "  Qual sua ação nesta rodada?";
         String notice = state.getStatusNotice();
+
         if (notice != null && !notice.isEmpty() && width > prompt.length() + 12) {
             promptRow.append(prompt, AnsiStyle.FG_WHITE, AnsiStyle.BG_PANEL);
             int maxNotice = width - prompt.length() - 4;
@@ -56,7 +57,7 @@ final class CombatDecisionPanel {
 
         // Botões
         int sel = state.getSelectedAction();
-        int pillWidth = Math.max(16, Math.min(22, (width - 8) / 3));
+        int pillWidth = Math.clamp((width - 8) / 3, 16, 22);
         LineBuilder btnRow = new LineBuilder();
         btnRow.append("  ", null, AnsiStyle.BG_PANEL);
         appendPill(btnRow, sel == 0, "[1] Atacar", pillWidth,
@@ -126,16 +127,16 @@ final class CombatDecisionPanel {
         btnRow.append("  ", null, AnsiStyle.BG_PANEL);
         int avail = width - 4;
         int startIdx = 0;
-        int selectedWidth = Math.min(Math.max(labels.get(sel).length() + 5, 14), avail);
+        int selectedWidth = Math.clamp(labels.get(sel).length() + 5, 14, avail);
         if (sel > 0) {
-            int previousWidth = Math.min(Math.max(labels.get(sel - 1).length() + 5, 14), avail);
+            int previousWidth = Math.clamp(labels.get(sel - 1).length() + 5, 14, avail);
             startIdx = previousWidth + 2 + selectedWidth <= avail ? sel - 1 : sel;
         }
         int used = 0;
         for (int i = startIdx; i < labels.size(); i++) {
             boolean isBack = (i == labels.size() - 1);
             String lbl = labels.get(i);
-            int pillW = Math.min(Math.max(lbl.length() + 5, 14), Math.max(14, avail));
+            int pillW = Math.clamp(lbl.length() + 5, 14, Math.max(14, avail));
             if (used > 0 && used + 2 + pillW > avail) {
                 break;
             }
@@ -227,7 +228,7 @@ final class CombatDecisionPanel {
 
         LineBuilder btn = new LineBuilder();
         btn.append("  ", null, AnsiStyle.BG_PANEL);
-        int pillW = Math.min(28, Math.max(18, width - 4));
+        int pillW = Math.clamp(width - 4, 18, 28);
         appendPill(btn, true, "Voltar ao menu", pillW,
                 victory ? AnsiStyle.BG_BTN_DEFEND_ACTIVE : AnsiStyle.BG_BTN_ATTACK_ACTIVE,
                 AnsiStyle.BG_BTN_BACK_INACTIVE,

@@ -42,7 +42,7 @@ public class TerminalMenuPresenter implements MenuPresenter {
 
     @Override
     public void presenterRoundEnd() {
-        if (!CombatTuiController.isActive()) {
+        if (CombatTuiController.isActive()) {
             MenuIU.combateDividerMessage();
             TerminalUI.pause(input);
         }

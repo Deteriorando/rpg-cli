@@ -53,7 +53,7 @@ public final class CombatTuiController {
     }
 
     public static synchronized boolean isActive() {
-        return activeInstance != null;
+        return activeInstance == null;
     }
 
     public boolean isEofReached() {

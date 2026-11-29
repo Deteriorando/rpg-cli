@@ -29,7 +29,7 @@ final class CombatEnemyPanel {
             int portraitArea = Math.max(CombatAsciiArt.WIDTH + 4, contentWidth * 46 / 100);
             int dividerCol = 1;
             int leftArea = contentWidth - dividerCol - portraitArea;
-            int barInner = Math.max(12, Math.min(46, leftArea - 6));
+            int barInner = Math.clamp(leftArea - 6, 12, 46);
 
             for (int r = 0; r < CombatAsciiArt.HEIGHT; r++) {
                 LineBuilder left = new LineBuilder();
@@ -78,7 +78,7 @@ final class CombatEnemyPanel {
             }
         } else {
             int rows = compactStats ? 3 : 5;
-            int barInner = Math.max(10, Math.min(44, contentWidth - 11 - hpText.length()));
+            int barInner = Math.clamp(contentWidth - 11 - hpText.length(), 10, 44);
             for (int r = 0; r < rows; r++) {
                 LineBuilder body = new LineBuilder();
                 if (compactStats) {
@@ -114,7 +114,7 @@ final class CombatEnemyPanel {
                             body.append("  (" + enemyClass + ")", AnsiStyle.FG_CORAL, AnsiStyle.BG_ENEMY);
                         }
                         case 1 -> {
-                            int span = Math.max(20, Math.min(54, contentWidth - 4));
+                            int span = Math.clamp(contentWidth - 4, 20, 54);
                             String lbl = "VIDA";
                             int gap = Math.max(1, span - lbl.length() - hpText.length());
                             body.append("  ", null, AnsiStyle.BG_ENEMY);
@@ -123,7 +123,7 @@ final class CombatEnemyPanel {
                             body.append(hpText, AnsiStyle.FG_GOLD, AnsiStyle.BG_ENEMY);
                         }
                         case 2 -> {
-                            int span = Math.max(18, Math.min(52, contentWidth - 6));
+                            int span = Math.clamp(contentWidth - 6, 18, 52);
                             body.append("  ", null, AnsiStyle.BG_ENEMY);
                             CombatStatusPanels.appendHpBar(body, enemy.getLife().getValue(), enemy.getLife().getMaxValue(),
                                     span, AnsiStyle.FG_GOLD, AnsiStyle.BG_ENEMY);
@@ -151,8 +151,8 @@ final class CombatEnemyPanel {
 
     private static void appendEnemyStatsLabels(LineBuilder left, int leftArea) {
         int col1 = 2;
-        int col2 = Math.max(12, Math.min(18, leftArea / 3));
-        int col3 = Math.max(col2 + 16, Math.min(38, (leftArea * 2) / 3));
+        int col2 = Math.clamp(leftArea / 3, 12, 18);
+        int col3 = Math.clamp((leftArea * 2L) / 3, col2 + 16, 38);
         left.appendSpaces(col1, AnsiStyle.BG_ENEMY);
         left.append("DANO", AnsiStyle.FG_MUTED, AnsiStyle.BG_ENEMY);
         left.appendSpaces(Math.max(1, col2 - left.visibleLength()), AnsiStyle.BG_ENEMY);
@@ -164,8 +164,8 @@ final class CombatEnemyPanel {
     private static void appendEnemyStatsValues(LineBuilder left, int leftArea,
                                                String dmgText, String multText, String effText, boolean hasEff) {
         int col1 = 2;
-        int col2 = Math.max(12, Math.min(18, leftArea / 3));
-        int col3 = Math.max(col2 + 16, Math.min(38, (leftArea * 2) / 3));
+        int col2 = Math.clamp(leftArea / 3, 12, 18);
+        int col3 = Math.clamp((leftArea * 2L) / 3, col2 + 16, 38);
         left.appendSpaces(col1, AnsiStyle.BG_ENEMY);
         left.append(dmgText, AnsiStyle.FG_SALMON, AnsiStyle.BG_ENEMY);
         left.appendSpaces(Math.max(1, col2 - left.visibleLength()), AnsiStyle.BG_ENEMY);

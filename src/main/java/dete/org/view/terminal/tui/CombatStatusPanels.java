@@ -173,7 +173,7 @@ final class CombatStatusPanels {
         LineBuilder lifeRow = new LineBuilder();
         lifeRow.append("  VIDA  ", AnsiStyle.FG_MUTED, AnsiStyle.BG_PLAYER);
         int fixedOverhead = 2 + 6 + 2 + 1 + hpText.length() + 2; // "  VIDA  " + "[]" + " " + hpText + margin
-        int barInner = Math.max(1, Math.min(20, width - fixedOverhead));
+        int barInner = Math.clamp(width - fixedOverhead, 1, 20);
         appendHpBar(lifeRow, player.getLife().getValue(), player.getLife().getMaxValue(),
                 barInner, AnsiStyle.FG_GREEN, AnsiStyle.BG_PLAYER);
         lifeRow.append(" " + hpText, AnsiStyle.FG_WHITE, AnsiStyle.BG_PLAYER);
@@ -210,7 +210,7 @@ final class CombatStatusPanels {
                                     Rgb fillColor,
                                     Rgb bg) {
         double safeMax = Math.max(1.0, maxValue);
-        double ratio = Math.max(0.0, Math.min(1.0, curValue / safeMax));
+        double ratio = Math.clamp(curValue / safeMax, 0.0, 1.0);
         int filled = (int) Math.round(ratio * barWidth);
         if (curValue > 0 && filled == 0) {
             filled = 1;

@@ -134,9 +134,9 @@ public final class CombatTuiState {
     }
 
     public synchronized void addHistory(int eventRound, String message, EventKind kind) {
-        history.add(0, new HistoryEntry(eventRound, message, kind));
+        history.addFirst(new HistoryEntry(eventRound, message, kind));
         if (history.size() > MAX_HISTORY) {
-            history.remove(history.size() - 1);
+            history.removeLast();
         }
     }
 
