@@ -16,7 +16,7 @@ revisa o resultado.
   `InventoryPresenter` e `PlayerInput`) e a `view` as implementa.
 - Antes de mexer no código, leia
   [Arquitetura](Arquitecture.md) e
-  [Camada de apresentação](Presentation.md).
+  [Camada de apresentação](view/Presentation.md).
 
 ## Regras
 
