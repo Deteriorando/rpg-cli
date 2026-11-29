@@ -48,7 +48,7 @@ aos da classe. A música toca em loop enquanto a tela de combate está aberta.
 **Entidades e classes:** o jogador (`Player`) e o inimigo (`Enemy`) têm vida,
 dano, multiplicador e uma classe: Human, Wizard, Witch, Warrior ou Berserk. Cada
 classe tem seus próprios valores iniciais, um conjunto para o jogador e outro
-para o inimigo. Detalhes em [Sistema de entidade](Document/EntitySystem.md).
+para o inimigo. Detalhes em [Sistema de entidade](Document/core/EntitySystem.md).
 
 **Combate:** é por turnos, com um `Controller` que conduz as rodadas. O inimigo
 é novo a cada combate, com classe e nome sorteados, e a cada turno sorteia uma
@@ -75,8 +75,8 @@ começa o jogo com 10 poções de cura 80. Cada item tem propriedades (empilháv
 consumível, equipável, item-chave, não largável e negociável), e algumas
 combinações são proibidas para evitar itens contraditórios.
 
-Mais regras em [Sistema de inventário](Document/Inventory.md) e
-[Sistema de itens](Document/Items.md).
+Mais regras em [Sistema de inventário](Document/core/Inventory.md) e
+[Sistema de itens](Document/core/Items.md).
 
 ### Arquitetura
 
@@ -117,9 +117,9 @@ que deseje implementar a qualquer momento.
 ### Documentação
 
 - [Arquitetura do projeto](Document/Arquitecture.md): camadas, dependências e a separação entre `core` e `view`
-- [Sistema de entidade](Document/EntitySystem.md): atributos, classes e como as entidades são criadas
-- [Sistema de inventário](Document/Inventory.md): slots, empilhamento e regras
-- [Sistema de itens](Document/Items.md): itens e propriedades
+- [Sistema de entidade](Document/core/EntitySystem.md): atributos, classes e como as entidades são criadas
+- [Sistema de inventário](Document/core/Inventory.md): slots, empilhamento e regras
+- [Sistema de itens](Document/core/Items.md): itens e propriedades
 - [Guia de comandos](Document/COMMANDS.md): como buildar e executar o jogo
 - [Guia de uso de IA](Document/IA.md): Guia de como usar IA no projeto. É
 Importante compreender como usar IA no projeto.
