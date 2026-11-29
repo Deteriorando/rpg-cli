@@ -5,6 +5,8 @@ import dete.org.core.entity.entities.Player;
 import dete.org.core.inventory.Item;
 import dete.org.view.terminal.tui.AnsiStyle.LineBuilder;
 import dete.org.view.terminal.tui.CombatTuiState.HistoryEntry;
+import dete.org.view.terminal.tui.decision.CombatStatusPanels;
+
 import java.util.ArrayList;
 import java.util.List;
 

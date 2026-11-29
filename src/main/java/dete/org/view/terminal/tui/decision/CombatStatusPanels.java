@@ -1,23 +1,25 @@
-package dete.org.view.terminal.tui;
+package dete.org.view.terminal.tui.decision;
 
 import dete.org.core.controller.Effect;
 import dete.org.core.entity.Entity;
 import dete.org.core.entity.entities.Player;
+import dete.org.view.terminal.tui.AnsiStyle;
 import dete.org.view.terminal.tui.AnsiStyle.LineBuilder;
 import dete.org.view.terminal.tui.AnsiStyle.Rgb;
+import dete.org.view.terminal.tui.CombatTuiState;
 import dete.org.view.terminal.tui.CombatTuiState.EventKind;
 import dete.org.view.terminal.tui.CombatTuiState.HistoryEntry;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-final class CombatStatusPanels {
+public final class CombatStatusPanels {
     private CombatStatusPanels() {}
 
-    static void buildMiddleRowSideBySide(List<String> out,
-                                                 int innerWidth,
-                                                 CombatTuiState state,
-                                                 int rows) {
+    public static void buildMiddleRowSideBySide(List<String> out,
+                                                int innerWidth,
+                                                CombatTuiState state,
+                                                int rows) {
         int gap = 2;
         int histOuter = Math.min((int) Math.round((innerWidth - gap) * 0.59), innerWidth - gap - 36);
         int playerOuter = innerWidth - gap - histOuter;
@@ -66,10 +68,10 @@ final class CombatStatusPanels {
         out.add(bot.finish());
     }
 
-    static void buildMiddleStacked(List<String> out,
-                                           int innerWidth,
-                                           CombatTuiState state,
-                                           int rows) {
+    public static void buildMiddleStacked(List<String> out,
+                                          int innerWidth,
+                                          CombatTuiState state,
+                                          int rows) {
         int contentWidth = innerWidth - 4;
         CombatPanelFrame.appendFullPanel(out, "JOGADOR", AnsiStyle.FG_CYAN, innerWidth,
                 renderPlayerRows(state.getPlayer(), contentWidth, 3));
@@ -203,12 +205,12 @@ final class CombatStatusPanels {
         return lines;
     }
 
-    static void appendHpBar(LineBuilder lb,
-                                    double curValue,
-                                    double maxValue,
-                                    int barWidth,
-                                    Rgb fillColor,
-                                    Rgb bg) {
+    public static void appendHpBar(LineBuilder lb,
+                                   double curValue,
+                                   double maxValue,
+                                   int barWidth,
+                                   Rgb fillColor,
+                                   Rgb bg) {
         double safeMax = Math.max(1.0, maxValue);
         double ratio = Math.clamp(curValue / safeMax, 0.0, 1.0);
         int filled = (int) Math.round(ratio * barWidth);
@@ -223,7 +225,7 @@ final class CombatStatusPanels {
         lb.append("]", AnsiStyle.FG_BORDER, bg);
     }
 
-    static int displayLife(Entity entity) {
+    public static int displayLife(Entity entity) {
         double v = entity.getLife().getValue();
         if (v > 0 && v < 1) {
             return 1;
@@ -231,18 +233,18 @@ final class CombatStatusPanels {
         return (int) Math.round(v);
     }
 
-    static String safeName(String name, String fallback) {
+    public static String safeName(String name, String fallback) {
         return (name == null || name.isBlank()) ? fallback : name;
     }
 
-    static String formatNumber(double value) {
+    public static String formatNumber(double value) {
         if (Math.abs(value - Math.rint(value)) < 1e-6) {
             return String.valueOf((long) Math.rint(value));
         }
         return String.format(Locale.US, "%.1f", value);
     }
 
-    static String formatEffect(Entity entity) {
+    public static String formatEffect(Entity entity) {
         if (!entity.hasEffect()) {
             return "Nenhum";
         }

@@ -4,7 +4,7 @@ import dete.org.view.terminal.tui.AnsiStyle.LineBuilder;
 import dete.org.view.terminal.tui.AnsiStyle.Rgb;
 import java.util.List;
 
-final class CombatPanelFrame {
+public final class CombatPanelFrame {
     private CombatPanelFrame() {}
 
     private static final boolean UTF8_OUTPUT = java.nio.charset.StandardCharsets.UTF_8.equals(System.out.charset());
@@ -21,7 +21,7 @@ final class CombatPanelFrame {
 
     static char boxV()  { return UTF8_OUTPUT ? '│' : '|'; }
 
-    static String blankLine(int width, Rgb background) {
+    public static String blankLine(int width, Rgb background) {
         LineBuilder lb = new LineBuilder();
         lb.padTo(width, background);
         return lb.finish();
