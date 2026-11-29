@@ -6,13 +6,13 @@ package dete.org.view.terminal.tui;
  */
 public final class AnsiStyle {
 
-    public record Rgb(int r, int g, int b) {
+    public record Rgb(int red, int green, int blue) {
         public String fg() {
-            return "\033[38;2;" + r + ";" + g + ";" + b + "m";
+            return "\033[38;2;" + red + ";" + green + ";" + blue + "m";
         }
 
         public String bg() {
-            return "\033[48;2;" + r + ";" + g + ";" + b + "m";
+            return "\033[48;2;" + red + ";" + green + ";" + blue + "m";
         }
     }
 
@@ -88,7 +88,7 @@ public final class AnsiStyle {
      * desalinhamento de bordas independentemente de códigos ANSI.
      */
     public static final class LineBuilder {
-        private final StringBuilder sb = new StringBuilder(256);
+        private final StringBuilder stringBuilder = new StringBuilder(256);
         private int visibleLength = 0;
 
         public LineBuilder append(String text, Rgb fg, Rgb bg) {
@@ -100,13 +100,13 @@ public final class AnsiStyle {
                 return this;
             }
             if (COLOR_ENABLED) {
-                if (bg != null) sb.append(bg.bg());
-                if (fg != null) sb.append(fg.fg());
-                if (bold) sb.append("\033[1m");
+                if (bg != null) stringBuilder.append(bg.bg());
+                if (fg != null) stringBuilder.append(fg.fg());
+                if (bold) stringBuilder.append("\033[1m");
             }
-            sb.append(text);
+            stringBuilder.append(text);
             if (COLOR_ENABLED && bold) {
-                sb.append("\033[22m");
+                stringBuilder.append("\033[22m");
             }
             visibleLength += text.length();
             return this;
@@ -132,9 +132,9 @@ public final class AnsiStyle {
 
         public String finish() {
             if (COLOR_ENABLED) {
-                sb.append(RESET);
+                stringBuilder.append(RESET);
             }
-            return sb.toString();
+            return stringBuilder.toString();
         }
     }
 }
