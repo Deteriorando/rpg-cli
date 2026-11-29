@@ -121,6 +121,8 @@ que deseje implementar a qualquer momento.
 - [Sistema de inventário](Document/Inventory.md): slots, empilhamento e regras
 - [Sistema de itens](Document/Items.md): itens e propriedades
 - [Guia de comandos](Document/COMMANDS.md): como buildar e executar o jogo
+- [Guia de uso de IA](Document/IA.md): Guia de como usar IA no projeto. É
+Importante compreender como usar IA no projeto.
 
 ### Como executar
 
