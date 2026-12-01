@@ -16,7 +16,9 @@ Toda entidade possui:
 - Vida (`Life`), dano (`Damage`) e multiplicador (`Multiplier`);
 - Uma classe (`Classes`): Human, Wizard, Witch, Warrior ou Berserk;
 - Um efeito ativo opcional (`Effect`), como a postura defensiva;
-- Um tempo de recarga da regeneração (`regenCooldown`).
+- Um tempo de recarga da regeneração (`RegenCooldown`);
+- Um sorteio de chances (`ChanceRoller`), recebido de fora para permitir
+  testes determinísticos.
 
 ### Limites dos atributos
 
@@ -45,16 +47,17 @@ Os limites se comportam de forma diferente na criação e depois dela:
 ### Comportamentos
 
 - **Ataque:** causa o dano da entidade. Existe 30% de chance de acerto
-  crítico, em que o dano é multiplicado pelo multiplicador. O ataque devolve um
-  `AttackResult` (o dano causado e se foi crítico), e quem mostra isso na tela é
-  o presenter, não a entidade.
+  crítico, em que o dano é multiplicado pelo multiplicador. O sorteio fica no
+  `ChanceRoller`. O ataque devolve um `AttackResult` (o dano causado e se foi
+  crítico), e quem mostra isso na tela é o presenter, não a entidade.
 - **Efeito:** se o alvo tiver um efeito ativo (como a postura defensiva), ele
   reduz o dano recebido uma única vez e depois é removido.
 - **Regeneração:** existe 30% de chance de o valor da regeneração ser
   multiplicado pelo multiplicador. O valor calculado é somado à vida (que nunca
   passa de 2200) e devolvido. Quando o inimigo regenera, a regeneração entra em
-  recarga por 4 rodadas (`triggerRegenCooldown`). A Poção de Vida usa essa mesma
-  regeneração, então vale a mesma regra de 30%.
+  recarga por 4 rodadas (`RegenCooldown`, acionado por
+  `triggerRegenCooldown`). A Poção de Vida usa essa mesma regeneração, então
+  vale a mesma regra de 30%.
 - **Morte:** uma entidade está viva enquanto a vida for maior que 0.
 
 ### Atributos por classe e criação de entidades
