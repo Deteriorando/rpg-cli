@@ -8,6 +8,25 @@ import dete.org.core.controller.Effect;
 
 import java.util.concurrent.ThreadLocalRandom;
 
+/**
+ * O sistema de entidade foi feito para representar os personagens do
+ * mundo do jogo. Existe uma classe abstrata genérica, `Entity`, e cada tipo
+ * de entidade herda dela.
+ *
+ * <p>
+ *     Para toda entidade que herdar da classe entity
+ *     ela precisa respeitar as regras já impostas pela
+ *     própria classe na hora da criação.
+ * </p>
+ *
+ * <p>
+ *     Todas as informações de criação estão nas próprias
+ *     componentes de classes que compõe a entidade em si.
+ *
+ *     Os exemplo de classe são {@code Life}, {@code Damage},
+ *     {@code Classes}, {@code Multiplier} e {@code Effect}.
+ * </p>
+ * */
 public abstract class Entity implements EntityBehaviour {
     protected String name;
     protected Life life;
@@ -17,18 +36,18 @@ public abstract class Entity implements EntityBehaviour {
     protected Effect activeEffect;
     protected int regenCooldown = 0; // Inicia em 0 para a habilidade estar disponível no início do combate
 
-    public Entity(double life, double damage, Classes type, double multiplied) {
-        if (type == null)
+    public Entity(double initialLife, double base_Damage, Classes typeClass, double multiplied) {
+        if (typeClass == null)
             throw new NullPointerException("O tipo da Classe não pode estar vazio!");
 
-        this.life = new Life(life);
-        this.damage = new Damage(damage);
+        this.life = new Life(initialLife);
+        this.damage = new Damage(base_Damage);
         this.multiplier = new Multiplier(multiplied);
-        this.classes = type;
+        this.classes = typeClass;
     }
 
-    public Entity(double life, double damage, Classes type, double multiplied, String name){
-        this(life, damage, type, multiplied);
+    public Entity(double initialLife, double base_Damage, Classes typeClass, double multiplied, String name){
+        this(initialLife, base_Damage, typeClass, multiplied);
         this.name = name != null ? name : getClass().getSimpleName();
     }
 
