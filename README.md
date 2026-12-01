@@ -116,12 +116,12 @@ que deseje implementar a qualquer momento.
 
 ### Documentação
 
-- [Arquitetura do projeto](Document/Arquitecture.md): camadas, dependências e a separação entre `core` e `view`
+- [Arquitetura do projeto](Document/system/Arquitecture.md): camadas, dependências e a separação entre `core` e `view`
 - [Sistema de entidade](Document/core/EntitySystem.md): atributos, classes e como as entidades são criadas
 - [Sistema de inventário](Document/core/Inventory.md): slots, empilhamento e regras
 - [Sistema de itens](Document/core/Items.md): itens e propriedades
 - [Guia de comandos](Document/COMMANDS.md): como buildar e executar o jogo
-- [Guia de uso de IA](Document/IA.md): Guia de como usar IA no projeto. É
+- [Guia de uso de IA](Document/system/IA.md): Guia de como usar IA no projeto. É
 Importante compreender como usar IA no projeto. `IMPORTANTE LER!`
 
 ### Como executar

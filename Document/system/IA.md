@@ -8,7 +8,7 @@ revisa o resultado.
 ## Contexto rápido do projeto
 
 - Jogo de RPG de terminal em **Java 25** com **Maven**.
-- O código fica em `src/main/java/dete/org`, dividido em camadas:
+- O código fica em `../../src/main/java/dete/org`, dividido em camadas:
   `core` (regras do jogo), `view/terminal` (interface com o
   jogador) e `init` (montagem do jogo).
 - O `core` **nunca** importa nada de fora dele. Ele define
@@ -16,7 +16,7 @@ revisa o resultado.
   `InventoryPresenter` e `PlayerInput`) e a `view` as implementa.
 - Antes de mexer no código, leia
   [Arquitetura](Arquitecture.md) e
-  [Camada de apresentação](view/Presentation.md).
+  [Camada de apresentação](../view/Presentation.md).
 
 ## Regras
 
@@ -92,14 +92,17 @@ Sempre que a IA criar ou alterar algo, ela entrega junto:
 1. **Javadoc** em todas as classes, interfaces e métodos
    envolvidos, explicando o que fazem (e o `@param` e o
    `@return` quando houver).
-2. **Um arquivo `.md`** na pasta `Document/` explicando a
+2. **Um arquivo `.md`** na pasta `Document` explicando a
    mudança.
     - Se a mudança envolver **mais de uma responsabilidade ou
       feature**, crie **um arquivo por responsabilidade ou
       feature**.
     - Se já existir um `.md` para aquela feature, atualize-o em vez
       de criar outro.
-    - Inclua o novo arquivo na seção *Documentação* do `README.md`.
+    - Se caso tiver features que estão conectadas, mas são separadas
+    você pode conectar eles no texto, avisando para ler também o documento.
+    - Inclua o novo arquivo (e apenas um) na seção *Documentação* do `../../README.md`
+    caso se for mudança arquitetural do projeto.
 
 ### 7. Revisão de arquitetura
 
@@ -141,7 +144,7 @@ o achado** e só corrige se isso for pedido.
 
 ## Fluxo de trabalho da IA
 
-1. **Entender:** ler os documentos da pasta `Document/` ligados ao
+1. **Entender:** ler os documentos da pasta `..` ligados ao
    assunto e o código que será tocado.
 2. **Planejar:** decidir como dividir as responsabilidades antes
    de escrever, respeitando o limite de 250 linhas por classe e
@@ -149,7 +152,7 @@ o achado** e só corrige se isso for pedido.
 3. **Implementar:** escrever com nomes completos e Javadoc.
 4. **Enxugar:** reler cada arquivo alterado e remover o excesso.
 5. **Compilar:** rodar `bash scripts/bash/build.sh`
-   (veja o [Guia de comandos](COMMANDS.md)).
+   (veja o [Guia de comandos](../COMMANDS.md)).
 6. **Documentar:** criar ou atualizar os `.md` necessários.
 7. **Revisar a arquitetura:** passar pela lista das regras 7 e 8.
 8. **Relatar:** dizer o que foi feito e quais achados ficaram de
