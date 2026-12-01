@@ -14,9 +14,11 @@ revisa o resultado.
 - O `core` **nunca** importa nada de fora dele. Ele define
   interfaces (`CombatPresenter`, `MenuPresenter`,
   `InventoryPresenter` e `PlayerInput`) e a `view` as implementa.
-- Antes de mexer no código, leia
-  [Arquitetura](Arquitecture.md) e
-  [Camada de apresentação](../view/Presentation.md).
+  - Antes de mexer no código, leia
+    [Arquitetura](Arquitecture.md),
+    [Camada de apresentação](../view/Presentation.md),
+    [Escrita de Código](CodeWriting.md) e
+    [Testes](Testing.md).
 
 ## Regras
 
