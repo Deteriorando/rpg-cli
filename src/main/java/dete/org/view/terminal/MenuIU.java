@@ -34,9 +34,9 @@ public class MenuIU {
 
     public static void startCombateMessage(Player player, Enemy enemy) {
         TerminalUI.clearConsole();
-        println("\n⚔️ INÍCIO DO COMBATE: "+ "(" + player.getClasses().getName() + ") - " + player.getName()
+        println("\n⚔️ INÍCIO DO COMBATE: "+ "(" + player.getEntityClass().getName() + ") - " + player.getName()
                 + " VS "
-                + enemy.getName() + " - (" + enemy.getClasses().getName() + ")" + " ⚔️");
+                + enemy.getName() + " - (" + enemy.getEntityClass().getName() + ")" + " ⚔️");
         TerminalUI.delay(1500);
     }
 
