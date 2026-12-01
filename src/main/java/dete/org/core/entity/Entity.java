@@ -33,7 +33,7 @@ public abstract class Entity implements EntityBehaviour {
     private final Life life;
     private final Damage damage;
     private Classes entityClass;
-    private final Multiplier damageMultiplier;
+    private final Multiplier multiplier;
     private Effect activeEffect;
     private final RegenCooldown regenCooldown = new RegenCooldown(); // Inicia disponível para a habilidade poder ser usada no início do combate
     private final ChanceRoller chanceRoller;
@@ -45,12 +45,12 @@ public abstract class Entity implements EntityBehaviour {
      * @param initialLife      vida inicial
      * @param baseDamage       dano base
      * @param entityClass      classe da entidade (não pode ser nula)
-     * @param damageMultiplier multiplicador de dano
+     * @param multiplier multiplicador de atributos
      * @throws IllegalArgumentException se algum atributo estiver fora da faixa
      * @throws NullPointerException     se a classe for nula
      */
-    public Entity(double initialLife, double baseDamage, Classes entityClass, double damageMultiplier) {
-        this(initialLife, baseDamage, entityClass, damageMultiplier, null, new ChanceRoller());
+    public Entity(double initialLife, double baseDamage, Classes entityClass, double multiplier) {
+        this(initialLife, baseDamage, entityClass, multiplier, null, new ChanceRoller());
     }
 
     /**
@@ -59,13 +59,13 @@ public abstract class Entity implements EntityBehaviour {
      * @param initialLife      vida inicial
      * @param baseDamage       dano base
      * @param entityClass      classe da entidade (não pode ser nula)
-     * @param damageMultiplier multiplicador de dano
+     * @param multiplier multiplicador de atributos
      * @param name             nome da entidade; se for nulo, usa o nome da classe Java
      * @throws IllegalArgumentException se algum atributo estiver fora da faixa
      * @throws NullPointerException     se a classe for nula
      */
-    public Entity(double initialLife, double baseDamage, Classes entityClass, double damageMultiplier, String name) {
-        this(initialLife, baseDamage, entityClass, damageMultiplier, name, new ChanceRoller());
+    public Entity(double initialLife, double baseDamage, Classes entityClass, double multiplier, String name) {
+        this(initialLife, baseDamage, entityClass, multiplier, name, new ChanceRoller());
     }
 
     /**
@@ -75,14 +75,14 @@ public abstract class Entity implements EntityBehaviour {
      * @param initialLife      vida inicial
      * @param baseDamage       dano base
      * @param entityClass      classe da entidade (não pode ser nula)
-     * @param damageMultiplier multiplicador de dano
+     * @param multiplier multiplicador de atributos
      * @param chanceRoller     sorteio usado nos críticos e na regeneração
      * @throws IllegalArgumentException se algum atributo estiver fora da faixa
      * @throws NullPointerException     se a classe for nula
      */
-    protected Entity(double initialLife, double baseDamage, Classes entityClass, double damageMultiplier,
+    protected Entity(double initialLife, double baseDamage, Classes entityClass, double multiplier,
                      ChanceRoller chanceRoller) {
-        this(initialLife, baseDamage, entityClass, damageMultiplier, null, chanceRoller);
+        this(initialLife, baseDamage, entityClass, multiplier, null, chanceRoller);
     }
 
     /**
@@ -91,13 +91,13 @@ public abstract class Entity implements EntityBehaviour {
      * @param initialLife      vida inicial
      * @param baseDamage       dano base
      * @param entityClass      classe da entidade (não pode ser nula)
-     * @param damageMultiplier multiplicador de dano
+     * @param multiplier multiplicador de atributos
      * @param name             nome da entidade; se for nulo, usa o nome da classe Java
      * @param chanceRoller     sorteio usado nos críticos e na regeneração
      * @throws IllegalArgumentException se algum atributo estiver fora da faixa
      * @throws NullPointerException     se a classe for nula
      */
-    protected Entity(double initialLife, double baseDamage, Classes entityClass, double damageMultiplier,
+    protected Entity(double initialLife, double baseDamage, Classes entityClass, double multiplier,
                      String name, ChanceRoller chanceRoller) {
         if (entityClass == null)
             throw new NullPointerException("O tipo da Classe não pode estar vazio!");
@@ -106,7 +106,7 @@ public abstract class Entity implements EntityBehaviour {
 
         this.life = new Life(initialLife);
         this.damage = new Damage(baseDamage);
-        this.damageMultiplier = new Multiplier(damageMultiplier);
+        this.multiplier = new Multiplier(multiplier);
         this.entityClass = entityClass;
         this.chanceRoller = chanceRoller;
         this.name = name != null ? name : getClass().getSimpleName();
@@ -131,7 +131,7 @@ public abstract class Entity implements EntityBehaviour {
         boolean isCritical = chanceRoller.roll(MULTIPLIER_CHANCE_PERCENT);
 
         if (isCritical) {
-            damageToDeal *= damageMultiplier.getValue();
+            damageToDeal *= multiplier.getValue();
         }
 
         if (target.hasEffect()) {
@@ -159,7 +159,7 @@ public abstract class Entity implements EntityBehaviour {
         boolean canMultiplyRegen = chanceRoller.roll(MULTIPLIER_CHANCE_PERCENT);
 
         if (canMultiplyRegen) {
-            value *= damageMultiplier.getValue();
+            value *= multiplier.getValue();
         }
 
         life.regenerate(value);
@@ -235,7 +235,7 @@ public abstract class Entity implements EntityBehaviour {
      *
      * @param damageMultiplier novo multiplicador
      */
-    public void setMultiplier(double damageMultiplier) { this.damageMultiplier.setValue(damageMultiplier); }
+    public void setMultiplier(double damageMultiplier) { this.multiplier.setValue(damageMultiplier); }
 
     /**
      * Altera a classe da entidade.
@@ -267,7 +267,7 @@ public abstract class Entity implements EntityBehaviour {
      *
      * @return multiplicador de dano
      */
-    public Multiplier getMultiplier() { return damageMultiplier; }
+    public Multiplier getMultiplier() { return multiplier; }
 
     /**
      * Devolve a vida da entidade.
