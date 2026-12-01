@@ -87,6 +87,8 @@ Um bom nome diz **o que a coisa é ou faz**, sem precisar de
 comentário. Métodos começam com verbo (`renderHistoryRows`,
 `readInteractiveChoice`).
 
+Para mais informações consulte [Escrita de Código](CodeWriting.md).
+
 ### 6. Documentar toda modificação
 
 Sempre que a IA criar ou alterar algo, ela entrega junto:
