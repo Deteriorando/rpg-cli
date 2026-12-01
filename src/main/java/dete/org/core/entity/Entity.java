@@ -1,12 +1,10 @@
 package dete.org.core.entity;
 
+import dete.org.core.controller.Effect;
 import dete.org.core.dto.AttackResult;
 import dete.org.core.entity.atributes.Damage;
 import dete.org.core.entity.atributes.Life;
 import dete.org.core.entity.atributes.Multiplier;
-import dete.org.core.controller.Effect;
-
-import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * O sistema de entidade foi feito para representar os personagens do
@@ -23,31 +21,94 @@ import java.util.concurrent.ThreadLocalRandom;
  *     Todas as informações de criação estão nas próprias
  *     componentes de classes que compõe a entidade em si.
  *
- *     Os exemplo de classe são {@code Life}, {@code Damage},
+ *     Os exemplo de classes são {@code Life}, {@code Damage},
  *     {@code Classes}, {@code Multiplier} e {@code Effect}.
  * </p>
  * */
 public abstract class Entity implements EntityBehaviour {
-    protected String name;
-    protected Life life;
-    protected Damage damage;
-    protected Classes classes;
-    protected Multiplier multiplier;
-    protected Effect activeEffect;
-    protected int regenCooldown = 0; // Inicia em 0 para a habilidade estar disponível no início do combate
 
-    public Entity(double initialLife, double base_Damage, Classes typeClass, double multiplied) {
-        if (typeClass == null)
-            throw new NullPointerException("O tipo da Classe não pode estar vazio!");
+    private static final int MULTIPLIER_CHANCE_PERCENT = 30;
 
-        this.life = new Life(initialLife);
-        this.damage = new Damage(base_Damage);
-        this.multiplier = new Multiplier(multiplied);
-        this.classes = typeClass;
+    private final String name;
+    private final Life life;
+    private final Damage damage;
+    private Classes entityClass;
+    private final Multiplier damageMultiplier;
+    private Effect activeEffect;
+    private final RegenCooldown regenCooldown = new RegenCooldown(); // Inicia disponível para a habilidade poder ser usada no início do combate
+    private final ChanceRoller chanceRoller;
+
+    /**
+     * Cria uma entidade com os atributos informados e o nome padrão da
+     * classe Java.
+     *
+     * @param initialLife      vida inicial
+     * @param baseDamage       dano base
+     * @param entityClass      classe da entidade (não pode ser nula)
+     * @param damageMultiplier multiplicador de dano
+     * @throws IllegalArgumentException se algum atributo estiver fora da faixa
+     * @throws NullPointerException     se a classe for nula
+     */
+    public Entity(double initialLife, double baseDamage, Classes entityClass, double damageMultiplier) {
+        this(initialLife, baseDamage, entityClass, damageMultiplier, null, new ChanceRoller());
     }
 
-    public Entity(double initialLife, double base_Damage, Classes typeClass, double multiplied, String name){
-        this(initialLife, base_Damage, typeClass, multiplied);
+    /**
+     * Cria uma entidade com os atributos e o nome informados.
+     *
+     * @param initialLife      vida inicial
+     * @param baseDamage       dano base
+     * @param entityClass      classe da entidade (não pode ser nula)
+     * @param damageMultiplier multiplicador de dano
+     * @param name             nome da entidade; se for nulo, usa o nome da classe Java
+     * @throws IllegalArgumentException se algum atributo estiver fora da faixa
+     * @throws NullPointerException     se a classe for nula
+     */
+    public Entity(double initialLife, double baseDamage, Classes entityClass, double damageMultiplier, String name) {
+        this(initialLife, baseDamage, entityClass, damageMultiplier, name, new ChanceRoller());
+    }
+
+    /**
+     * Cria uma entidade com o nome padrão da classe Java e recebendo o
+     * sorteio de fora, para permitir testes determinísticos.
+     *
+     * @param initialLife      vida inicial
+     * @param baseDamage       dano base
+     * @param entityClass      classe da entidade (não pode ser nula)
+     * @param damageMultiplier multiplicador de dano
+     * @param chanceRoller     sorteio usado nos críticos e na regeneração
+     * @throws IllegalArgumentException se algum atributo estiver fora da faixa
+     * @throws NullPointerException     se a classe for nula
+     */
+    protected Entity(double initialLife, double baseDamage, Classes entityClass, double damageMultiplier,
+                     ChanceRoller chanceRoller) {
+        this(initialLife, baseDamage, entityClass, damageMultiplier, null, chanceRoller);
+    }
+
+    /**
+     * Monta a entidade com todos os dados, incluindo o sorteio.
+     *
+     * @param initialLife      vida inicial
+     * @param baseDamage       dano base
+     * @param entityClass      classe da entidade (não pode ser nula)
+     * @param damageMultiplier multiplicador de dano
+     * @param name             nome da entidade; se for nulo, usa o nome da classe Java
+     * @param chanceRoller     sorteio usado nos críticos e na regeneração
+     * @throws IllegalArgumentException se algum atributo estiver fora da faixa
+     * @throws NullPointerException     se a classe for nula
+     */
+    protected Entity(double initialLife, double baseDamage, Classes entityClass, double damageMultiplier,
+                     String name, ChanceRoller chanceRoller) {
+        if (entityClass == null)
+            throw new NullPointerException("O tipo da Classe não pode estar vazio!");
+        if (chanceRoller == null)
+            throw new NullPointerException("O sorteio de chances não pode estar vazio!");
+
+        this.life = new Life(initialLife);
+        this.damage = new Damage(baseDamage);
+        this.damageMultiplier = new Multiplier(damageMultiplier);
+        this.entityClass = entityClass;
+        this.chanceRoller = chanceRoller;
         this.name = name != null ? name : getClass().getSimpleName();
     }
 
@@ -62,15 +123,15 @@ public abstract class Entity implements EntityBehaviour {
      * </p>
      *
      * @param target entidade que receberá o dano
-     * @return valor final do dano causado ao alvo
+     * @return resultado do ataque, com o dano final causado e se foi crítico
      */
     @Override
     public AttackResult attack(Entity target) {
         double damageToDeal = this.damage.getValue();
-        boolean isCritical = rollChanceMultiplier(30);
+        boolean isCritical = chanceRoller.roll(MULTIPLIER_CHANCE_PERCENT);
 
         if (isCritical) {
-            damageToDeal *= multiplier.getValue();
+            damageToDeal *= damageMultiplier.getValue();
         }
 
         if (target.hasEffect()) {
@@ -95,10 +156,10 @@ public abstract class Entity implements EntityBehaviour {
      */
     @Override
     public double regeneration(double value) {
-        boolean canMultiplyRegen = rollChanceMultiplier(30);
+        boolean canMultiplyRegen = chanceRoller.roll(MULTIPLIER_CHANCE_PERCENT);
 
         if (canMultiplyRegen) {
-            value *= multiplier.getValue();
+            value *= damageMultiplier.getValue();
         }
 
         life.regenerate(value);
@@ -106,44 +167,126 @@ public abstract class Entity implements EntityBehaviour {
         return value;
     }
 
+    /** Avança um turno no tempo de recarga da regeneração. */
     public void updateCooldowns() {
-        if (regenCooldown > 0) {
-            regenCooldown--;
-        }
+        regenCooldown.update();
     }
 
-    public boolean rollChanceMultiplier(int chance) {
-        if (chance < 0 || chance > 100) {
-            throw new IllegalArgumentException("Chance deve estar entre 0 e 100.");
-        }
-
-        return ThreadLocalRandom.current().nextInt(100) < chance;
-    }
-
+    /**
+     * Informa se a entidade está viva.
+     *
+     * @return {@code true} enquanto a vida for maior que zero
+     */
     public boolean isAlive() { return this.life.getValue() > 0; }
 
+    /**
+     * Aplica um efeito defensivo que será consumido no próximo ataque.
+     *
+     * @param effect efeito a aplicar
+     */
     public void applyEffect(Effect effect) { this.activeEffect = effect; }
+
+    /** Remove o efeito defensivo ativo, se houver. */
     public void clearEffect() { this.activeEffect = null; }
+
+    /**
+     * Informa se a entidade tem um efeito defensivo ativo.
+     *
+     * @return {@code true} se houver efeito ativo
+     */
     public boolean hasEffect() { return this.activeEffect != null; }
-    public Effect getActiveEffect() { return this.activeEffect; }
 
-    public boolean canRegenerate() { return regenCooldown <= 0; }
-    public int getRegenCooldown() { return regenCooldown; }
-    public void triggerRegenCooldown() { this.regenCooldown = 4; }
-    public void resetCooldowns() { this.regenCooldown = 0; }
+    /**
+     * Informa se a regeneração está disponível.
+     *
+     * @return {@code true} se a entidade puder regenerar
+     */
+    public boolean canRegenerate() { return regenCooldown.isAvailable(); }
 
+    /**
+     * Devolve quantos turnos faltam para a regeneração voltar.
+     *
+     * @return turnos restantes da recarga
+     */
+    public int getRegenCooldown() { return regenCooldown.getTurnsLeft(); }
+
+    /** Coloca a regeneração em recarga depois de usada. */
+    public void triggerRegenCooldown() { regenCooldown.trigger(); }
+
+    /** Zera o tempo de recarga da regeneração. */
+    public void resetCooldowns() { regenCooldown.reset(); }
+
+    /**
+     * Altera a vida da entidade.
+     *
+     * @param life nova vida
+     */
     public void setLife(double life) { this.life.setValue(life); }
+
+    /**
+     * Altera o dano base da entidade.
+     *
+     * @param damage novo dano
+     */
     public void setDamage(double damage) { this.damage.setValue(damage); }
-    public void setMultiplied(double multiplied) { this.multiplier.setValue(multiplied); }
-    public void setClasses(Classes type) {
-        if (type == null) throw new NullPointerException("O tipo da Classe não pode estar vazio!");
-        this.classes = type;
+
+    /**
+     * Altera o multiplicador de dano da entidade.
+     *
+     * @param damageMultiplier novo multiplicador
+     */
+    public void setMultiplier(double damageMultiplier) { this.damageMultiplier.setValue(damageMultiplier); }
+
+    /**
+     * Altera a classe da entidade.
+     *
+     * @param entityClass nova classe (não pode ser nula)
+     * @throws NullPointerException se a classe for nula
+     */
+    public void setEntityClass(Classes entityClass) {
+        if (entityClass == null) throw new NullPointerException("O tipo da Classe não pode estar vazio!");
+        this.entityClass = entityClass;
     }
 
-    public Classes getClasses() { return classes; }
+    /**
+     * Devolve a classe da entidade.
+     *
+     * @return classe atual
+     */
+    public Classes getEntityClass() { return entityClass; }
+
+    /**
+     * Devolve o dano base da entidade.
+     *
+     * @return dano base
+     */
     public Damage getDamage() { return damage; }
-    public Multiplier getMultiplied() { return multiplier; }
+
+    /**
+     * Devolve o multiplicador de dano da entidade.
+     *
+     * @return multiplicador de dano
+     */
+    public Multiplier getMultiplier() { return damageMultiplier; }
+
+    /**
+     * Devolve a vida da entidade.
+     *
+     * @return vida atual
+     */
     public Life getLife() { return life; }
+
+    /**
+     * Devolve o efeito defensivo ativo, se houver.
+     *
+     * @return efeito ativo ou {@code null}
+     */
     public Effect getEffect() { return activeEffect; }
+
+    /**
+     * Devolve o nome da entidade.
+     *
+     * @return nome atual
+     */
     public String getName() { return name; }
 }

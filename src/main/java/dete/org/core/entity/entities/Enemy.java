@@ -18,7 +18,7 @@ public class Enemy extends Entity {
 
     @Override
     public String toString() {
-        return "- Atributos do Inimigo -\n" + name + life + damage + classes + multiplier;
+        return "- Atributos do Inimigo -\n" + getName() + getLife() + getDamage() + getEntityClass() + getMultiplier();
     }
 
 
