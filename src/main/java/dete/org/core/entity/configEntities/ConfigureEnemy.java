@@ -21,19 +21,19 @@ public record ConfigureEnemy() {
         double newLife = 1500 + (level * 200);
         double newDamage = 20 + (level * 5);
 
-        setAttributes(enemy, newLife, newDamage, enemy.getMultiplied().getValue());
+        setAttributes(enemy, newLife, newDamage, enemy.getMultiplier().getValue());
     }
 
     public static void configure(Enemy enemy, Classes newType, double life, double damage, double multiplier) {
         enemy.clearEffect();
-        enemy.setClasses(newType);
+        enemy.setEntityClass(newType);
         setAttributes(enemy, life, damage, multiplier);
     }
 
     private static void setAttributes(Enemy enemy, double life, double damage, double multiplier) {
         enemy.setLife(life);
         enemy.setDamage(damage);
-        enemy.setMultiplied(multiplier);
+        enemy.setMultiplier(multiplier);
     }
 
 }

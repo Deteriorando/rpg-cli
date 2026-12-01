@@ -32,12 +32,12 @@ public class Player extends Entity {
 
     @Override
     public String toString() {
-        return "- Atributos do Player -\n" + life + damage + classes + multiplier;
+        return "- Atributos do Player -\n" + getLife() + getDamage() + getEntityClass() + getMultiplier();
     }
 
     /** Troca de classe e passa a usar os atributos dela. */
     public void changeClass(Classes type) {
-        setClasses(type); // lança NullPointerException se for nula
+        setEntityClass(type); // lança NullPointerException se for nula
         applyStats(type.getPlayerStats());
     }
 
@@ -45,13 +45,13 @@ public class Player extends Entity {
     public void resetToClassStats() {
         clearEffect();
         resetCooldowns();
-        applyStats(getClasses().getPlayerStats());
+        applyStats(getEntityClass().getPlayerStats());
     }
 
     private void applyStats(ClassStats stats) {
         setLife(stats.life());
         setDamage(stats.damage());
-        setMultiplied(stats.multiplier());
+        setMultiplier(stats.multiplier());
     }
 
     public boolean addItemToInventory(Item item) {
