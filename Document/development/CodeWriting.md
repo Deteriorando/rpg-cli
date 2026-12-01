@@ -74,7 +74,7 @@ protected Entity(double initialLife, double baseDamage, Classes entityClass, dou
 
 `initialLife` é o número recebido, `life` é o objeto `Life`; o mesmo vale
 para `baseDamage`/`damage`. `multiplier` diz que o valor multiplica
-dos atributos, e o getter `getMultiplier()` devolve um `Multiplier`, então o
+os atributos, e o getter `getMultiplier()` devolve um `Multiplier`, então o
 nome combina com o que ele entrega.
 
 ## 3. Métodos pequenos: uma etapa por método
