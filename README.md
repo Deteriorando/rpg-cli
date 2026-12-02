@@ -117,9 +117,15 @@ que deseje implementar a qualquer momento.
 ### Documentação
 
 - [Arquitetura do projeto](Document/development/Arquitecture.md): camadas, dependências e a separação entre `core` e `view`
+- [Terminal, TTY e stty](Document/view/Terminal.md): como a TUI fala com o terminal e por que precisa de um TTY
+- [Leitura de entrada da TUI](Document/view/CombatInput.md): teclas, comandos semânticos e o caminho sem TTY
+- [Desenho da TUI](Document/view/CombatRender.md): layout, painéis, modo compacto e montagem do quadro
+- [Estado da TUI](Document/view/CombatState.md): seleção, histórico, aviso e modos do combate
+- [Painel de decisão](Document/view/DecisionPanel.md): as telas de ação, inventário, turno do inimigo e fim de combate
 - [Sistema de entidade](Document/core/EntitySystem.md): atributos, classes e como as entidades são criadas
 - [Sistema de inventário](Document/core/Inventory.md): slots, empilhamento e regras
 - [Sistema de itens](Document/core/Items.md): itens e propriedades
+- [Especificações de teste](Document/Tests/README.md): contrato comportamental do núcleo antes dos testes automatizados
 - [Guia de comandos](Document/COMMANDS.md): como buildar e executar o jogo
 - [Guia de uso de IA](Document/development/IA.md): Guia de como usar IA no projeto. É
 Importante compreender como usar IA no projeto. `IMPORTANTE LER!`
@@ -134,7 +140,7 @@ gerado:
 
 ```bash
 bash scripts/bash/build.sh
-java -jar target/RPG-CLI-0.4.jar
+java -jar target/RPG-CLI-0.5.jar
 ```
 
 Mais detalhes no [Guia de comandos](Document/COMMANDS.md).
