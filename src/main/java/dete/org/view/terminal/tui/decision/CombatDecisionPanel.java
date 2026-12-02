@@ -1,11 +1,11 @@
-package dete.org.view.terminal.tui;
+package dete.org.view.terminal.tui.decision;
 
-import dete.org.core.inventory.Inventory.InventorySlot;
-import dete.org.view.terminal.tui.decision.*;
+import dete.org.view.terminal.tui.panel.CombatPanelFrame;
+import dete.org.view.terminal.tui.state.CombatTuiState;
 
 import java.util.List;
 
-import static dete.org.view.terminal.tui.AnsiStyle.FG_CYAN;
+import static dete.org.view.terminal.tui.style.AnsiStyle.FG_CYAN;
 
 /**
  * Monta o painel "DECISAO" da TUI de combate, a parte da tela em que o
@@ -21,9 +21,12 @@ import static dete.org.view.terminal.tui.AnsiStyle.FG_CYAN;
  *   <li>{@code VICTORY} e {@code DEFEAT}: {@link DecisionCombatEndScreen}.</li>
  * </ul>
  */
-final class CombatDecisionPanel {
+public final class CombatDecisionPanel {
 
     private static final String PANEL_TITLE = "DECISAO";
+
+    /** Bordas e espaçamento interno descontados da largura interna. */
+    private static final int CONTENT_HORIZONTAL_BORDER = 4;
 
     private CombatDecisionPanel() {}
 
@@ -36,11 +39,11 @@ final class CombatDecisionPanel {
      * @param state       estado atual do combate
      * @param panelRows   quantidade de linhas de conteúdo do painel
      */
-    static void buildDecisionPanel(List<String> outputLines,
-                                   int innerWidth,
-                                   CombatTuiState state,
-                                   int panelRows) {
-        int contentWidth = innerWidth - 4;
+    public static void buildDecisionPanel(List<String> outputLines,
+                                          int innerWidth,
+                                          CombatTuiState state,
+                                          int panelRows) {
+        int contentWidth = innerWidth - CONTENT_HORIZONTAL_BORDER;
 
         List<String> contentRows = switch (state.getMode()) {
             case ACTION_SELECT -> DecisionActionScreen.buildRows(state, contentWidth, panelRows);
@@ -50,16 +53,5 @@ final class CombatDecisionPanel {
         };
 
         CombatPanelFrame.appendFullPanel(outputLines, PANEL_TITLE, FG_CYAN, innerWidth, contentRows);
-    }
-
-    /**
-     * Monta os textos dos botões do inventário, um por pilha de itens e, no
-     * final, o botão {@code [0] Voltar}.
-     *
-     * @param inventorySlots pilhas de itens da mochila do jogador
-     * @return textos dos botões, na ordem em que aparecem na tela
-     */
-    static List<String> inventoryLabels(List<InventorySlot> inventorySlots) {
-        return DecisionInventoryScreen.inventoryLabels(inventorySlots);
     }
 }

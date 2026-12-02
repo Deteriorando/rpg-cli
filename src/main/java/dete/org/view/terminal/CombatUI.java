@@ -12,8 +12,8 @@ public class CombatUI {
 
     public static void startCombateMessage(Player player, Enemy enemy) {
         TerminalUI.clearConsole();
-        println("\n⚔️ INÍCIO DO COMBATE: " + player.getClasses().getName()
-                + " VS " + enemy.getName() + "(" + enemy.getClasses().getName() + ")" + " ⚔️");
+        println("\n⚔️ INÍCIO DO COMBATE: " + player.getEntityClass().getName()
+                + " VS " + enemy.getName() + "(" + enemy.getEntityClass().getName() + ")" + " ⚔️");
         TerminalUI.delay(1500);
     }
 

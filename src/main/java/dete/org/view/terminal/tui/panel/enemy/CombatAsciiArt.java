@@ -1,7 +1,8 @@
-package dete.org.view.terminal.tui;
+package dete.org.view.terminal.tui.panel.enemy;
 
-import dete.org.view.terminal.tui.AnsiStyle.LineBuilder;
-import dete.org.view.terminal.tui.AnsiStyle.Rgb;
+import dete.org.view.terminal.tui.style.AnsiStyle;
+import dete.org.view.terminal.tui.style.AnsiStyle.LineBuilder;
+import dete.org.view.terminal.tui.style.AnsiStyle.Rgb;
 
 /**
  * Retrato ASCII colorido do guerreiro com chifres (33 colunas x 10 linhas)
