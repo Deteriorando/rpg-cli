@@ -87,9 +87,9 @@ public class MenuIU {
     }
 
     public static void showClasses(Classes[] classes) {
-        for (int i = 0; i < classes.length; i++) {
+        for (int classIndex = 0; classIndex < classes.length; classIndex++) {
             TerminalUI.delay(400);
-            println((i + 1) + " - " + classes[i].getName());
+            println((classIndex + 1) + " - " + classes[classIndex].getName());
         }
     }
 
