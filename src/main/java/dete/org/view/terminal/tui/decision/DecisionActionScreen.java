@@ -1,12 +1,12 @@
 package dete.org.view.terminal.tui.decision;
 
-import dete.org.view.terminal.tui.AnsiStyle.LineBuilder;
-import dete.org.view.terminal.tui.CombatTuiState;
+import dete.org.view.terminal.tui.style.AnsiStyle.LineBuilder;
+import dete.org.view.terminal.tui.state.CombatTuiState;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static dete.org.view.terminal.tui.AnsiStyle.*;
+import static dete.org.view.terminal.tui.style.AnsiStyle.*;
 import static dete.org.view.terminal.tui.decision.DecisionPanelParts.*;
 
 /**

@@ -27,14 +27,13 @@ essas partes.
 ## Onde ficam os arquivos
 
 ```
-view/terminal/tui/
+view/terminal/tui/decision/
 ├── CombatDecisionPanel.java      # porta de entrada do painel
-└── decision/                     # o conteúdo de cada tela
-    ├── DecisionPanelParts.java
-    ├── DecisionActionScreen.java
-    ├── DecisionInventoryScreen.java
-    ├── DecisionEnemyTurnScreen.java
-    └── DecisionCombatEndScreen.java
+├── DecisionPanelParts.java       # peças compartilhadas
+├── DecisionActionScreen.java     # escolha da ação
+├── DecisionInventoryScreen.java  # escolha do item
+├── DecisionEnemyTurnScreen.java  # turno do inimigo
+└── DecisionCombatEndScreen.java  # fim de combate
 ```
 
 ## Classes e responsabilidades
@@ -48,17 +47,18 @@ view/terminal/tui/
 | `DecisionCombatEndScreen` | Tela de vitória ou derrota. |
 | `DecisionPanelParts` | Peças compartilhadas: linha de título com aviso, botão, atalhos, linhas de respiro e cores dos botões. |
 
-A `CombatTuiRenderer` continua chamando as mesmas duas funções de
-antes: `CombatDecisionPanel.buildDecisionPanel` e
-`CombatDecisionPanel.inventoryLabels`.
+O `CombatScreenComposer` chama `CombatDecisionPanel.buildDecisionPanel`.
+Os rótulos dos itens ficam em `CombatItemLabels`, em `tui.panel`, e são
+usados tanto pela tela de inventário quanto pelo modo compacto.
 
 ## O que as telas usam de fora da pasta
 
 Como as telas estão em outro pacote (`tui.decision`), o que elas usam
-do pacote `tui` precisa ser público:
+de outros pacotes precisa ser público:
 
-- `CombatPanelFrame` e o método `blankLine`;
-- `CombatStatusPanels` e o método `safeName`.
+- `CombatPanelFrame` (agora em `tui.panel`) e o método `blankLine`;
+- `CombatItemLabels` (agora em `tui.panel`) para os textos dos itens;
+- `CombatEntityFormatting` (agora em `tui.panel`) para nomes seguros.
 
 ## Como funciona o botão
 

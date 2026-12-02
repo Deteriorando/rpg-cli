@@ -1,15 +1,14 @@
 package dete.org.view.terminal.tui.decision;
 
 import dete.org.core.inventory.Inventory.InventorySlot;
-import dete.org.core.inventory.Item;
-import dete.org.core.inventory.ItemProperties;
-import dete.org.view.terminal.tui.AnsiStyle.LineBuilder;
-import dete.org.view.terminal.tui.CombatTuiState;
+import dete.org.view.terminal.tui.style.AnsiStyle.LineBuilder;
+import dete.org.view.terminal.tui.state.CombatTuiState;
+import dete.org.view.terminal.tui.panel.CombatItemLabels;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static dete.org.view.terminal.tui.AnsiStyle.*;
+import static dete.org.view.terminal.tui.style.AnsiStyle.*;
 import static dete.org.view.terminal.tui.decision.DecisionPanelParts.*;
 
 /**
@@ -22,6 +21,8 @@ public final class DecisionInventoryScreen {
     private static final int NOTICE_MINIMUM_SPARE_WIDTH = 10;
 
     private static final int MINIMUM_BUTTON_WIDTH = 14;
+
+    /** Folga somada ao texto para calcular a largura do botão. */
     private static final int BUTTON_EXTRA_WIDTH = 5;
 
     private DecisionInventoryScreen() {}
@@ -36,7 +37,7 @@ public final class DecisionInventoryScreen {
      */
     public static List<String> buildRows(CombatTuiState state, int contentWidth, int panelRows) {
         List<InventorySlot> inventorySlots = state.getPlayer().getInventorySlots();
-        state.clampItemSelection(inventorySlots.size());
+        int selectedItem = Math.clamp(state.getSelectedItem(), 0, inventorySlots.size());
 
         List<String> rows = new ArrayList<>(panelRows);
 
@@ -46,7 +47,7 @@ public final class DecisionInventoryScreen {
                 NOTICE_MINIMUM_SPARE_WIDTH));
         addSpacerRowIfPanelIsTall(rows, contentWidth, panelRows);
 
-        rows.add(buildButtonsRow(inventoryLabels(inventorySlots), state.getSelectedItem(), contentWidth));
+        rows.add(buildButtonsRow(inventoryLabels(inventorySlots), selectedItem, contentWidth));
         addSpacerRowIfPanelIsTall(rows, contentWidth, panelRows);
 
         rows.add(buildHintRow(inventorySlots.size(), contentWidth));
@@ -62,20 +63,7 @@ public final class DecisionInventoryScreen {
      * @return textos dos botões, na ordem em que aparecem na tela
      */
     public static List<String> inventoryLabels(List<InventorySlot> inventorySlots) {
-        List<String> buttonLabels = new ArrayList<>(inventorySlots.size() + 1);
-
-        for (int slotIndex = 0; slotIndex < inventorySlots.size(); slotIndex++) {
-            InventorySlot inventorySlot = inventorySlots.get(slotIndex);
-            Item item = inventorySlot.getItem();
-
-            String stackQuantityText = item.hasProperty(ItemProperties.STACKABLE)
-                    ? " (x" + inventorySlot.getQuantity() + "/" + item.getMaxStackSize() + ")"
-                    : "";
-            buttonLabels.add("[" + (slotIndex + 1) + "] " + item.getName() + stackQuantityText);
-        }
-
-        buttonLabels.add("[0] Voltar");
-        return buttonLabels;
+        return CombatItemLabels.inventoryLabels(inventorySlots);
     }
 
     /**

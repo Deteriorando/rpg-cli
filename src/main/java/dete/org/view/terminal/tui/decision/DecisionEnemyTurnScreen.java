@@ -1,12 +1,13 @@
 package dete.org.view.terminal.tui.decision;
 
-import dete.org.view.terminal.tui.AnsiStyle.LineBuilder;
-import dete.org.view.terminal.tui.CombatTuiState;
+import dete.org.view.terminal.tui.style.AnsiStyle.LineBuilder;
+import dete.org.view.terminal.tui.state.CombatTuiState;
+import dete.org.view.terminal.tui.panel.CombatEntityFormatting;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static dete.org.view.terminal.tui.AnsiStyle.*;
+import static dete.org.view.terminal.tui.style.AnsiStyle.*;
 import static dete.org.view.terminal.tui.decision.DecisionPanelParts.*;
 
 /**
@@ -25,7 +26,7 @@ public final class DecisionEnemyTurnScreen {
      * @return linhas prontas do conteúdo
      */
     public static List<String> buildRows(CombatTuiState state, int contentWidth, int panelRows) {
-        String enemyName = CombatStatusPanels.safeName(state.getEnemy().getName(), "Inimigo");
+        String enemyName = CombatEntityFormatting.safeName(state.getEnemy().getName(), "Inimigo");
         List<String> rows = new ArrayList<>(panelRows);
 
         LineBuilder titleRowBuilder = new LineBuilder();

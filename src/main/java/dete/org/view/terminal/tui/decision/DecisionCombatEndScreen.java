@@ -1,13 +1,14 @@
 package dete.org.view.terminal.tui.decision;
 
-import dete.org.view.terminal.tui.AnsiStyle.LineBuilder;
-import dete.org.view.terminal.tui.CombatTuiState;
-import dete.org.view.terminal.tui.CombatTuiState.Mode;
+import dete.org.view.terminal.tui.style.AnsiStyle.LineBuilder;
+import dete.org.view.terminal.tui.state.CombatTuiState;
+import dete.org.view.terminal.tui.state.CombatTuiState.Mode;
+import dete.org.view.terminal.tui.panel.CombatEntityFormatting;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static dete.org.view.terminal.tui.AnsiStyle.*;
+import static dete.org.view.terminal.tui.style.AnsiStyle.*;
 import static dete.org.view.terminal.tui.decision.DecisionPanelParts.*;
 
 /**
@@ -46,7 +47,7 @@ public final class DecisionCombatEndScreen {
      * de rodadas.
      */
     private static String buildBannerRow(CombatTuiState state, boolean isVictory, int contentWidth) {
-        String enemyName = CombatStatusPanels.safeName(state.getEnemy().getName(), "Inimigo");
+        String enemyName = CombatEntityFormatting.safeName(state.getEnemy().getName(), "Inimigo");
         int finalRounds = state.getFinalRounds();
 
         String bannerText = isVictory

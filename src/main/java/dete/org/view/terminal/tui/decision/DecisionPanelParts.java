@@ -1,11 +1,12 @@
 package dete.org.view.terminal.tui.decision;
 
-import dete.org.view.terminal.tui.AnsiStyle.LineBuilder;
-import dete.org.view.terminal.tui.AnsiStyle.Rgb;
+import dete.org.view.terminal.tui.style.AnsiStyle.LineBuilder;
+import dete.org.view.terminal.tui.style.AnsiStyle.Rgb;
+import dete.org.view.terminal.tui.panel.CombatPanelFrame;
 
 import java.util.List;
 
-import static dete.org.view.terminal.tui.AnsiStyle.*;
+import static dete.org.view.terminal.tui.style.AnsiStyle.*;
 
 /**
  * Peças compartilhadas pelas telas do painel de decisão: linha de título,
@@ -61,11 +62,11 @@ public final class DecisionPanelParts {
      * @return linha pronta, já completada até a largura do painel
      */
     public static String buildPromptRow(int contentWidth,
-                                 String promptText,
-                                 Rgb promptColor,
-                                 String noticeText,
-                                 Rgb noticeColor,
-                                 int minimumSpareWidthForNotice) {
+                                        String promptText,
+                                        Rgb promptColor,
+                                        String noticeText,
+                                        Rgb noticeColor,
+                                        int minimumSpareWidthForNotice) {
         boolean hasNotice = noticeText != null && !noticeText.isEmpty();
         boolean noticeFits = hasNotice && contentWidth > promptText.length() + minimumSpareWidthForNotice;
 
@@ -95,10 +96,10 @@ public final class DecisionPanelParts {
      * @param colors      cores do botão
      */
     public static void appendButton(LineBuilder rowBuilder,
-                             boolean isSelected,
-                             String buttonLabel,
-                             int buttonWidth,
-                             ButtonColors colors) {
+                                    boolean isSelected,
+                                    String buttonLabel,
+                                    int buttonWidth,
+                                    ButtonColors colors) {
         Rgb backgroundColor = isSelected ? colors.activeBackground() : colors.inactiveBackground();
         String selectionMarker = isSelected ? " > " : "   ";
 
