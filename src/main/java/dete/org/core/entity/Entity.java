@@ -6,6 +6,8 @@ import dete.org.core.entity.atributes.Damage;
 import dete.org.core.entity.atributes.Life;
 import dete.org.core.entity.atributes.Multiplier;
 
+import java.util.Objects;
+
 /**
  * O sistema de entidade foi feito para representar os personagens do
  * mundo do jogo. Existe uma classe abstrata genérica, `Entity`, e cada tipo
@@ -122,11 +124,14 @@ public abstract class Entity implements EntityBehaviour {
      * Pode haver uma chance de multiplicar o dano.
      * </p>
      *
-     * @param target entidade que receberá o dano
+     * @param target entidade que receberá o dano (não pode ser nula)
      * @return resultado do ataque, com o dano final causado e se foi crítico
+     * @throws NullPointerException se o alvo for nulo
      */
     @Override
     public AttackResult attack(Entity target) {
+        Objects.requireNonNull(target, "O alvo não pode ser nulo.");
+
         double damageToDeal = this.damage.getValue();
         boolean isCritical = chanceRoller.roll(MULTIPLIER_CHANCE_PERCENT);
 
@@ -182,9 +187,12 @@ public abstract class Entity implements EntityBehaviour {
     /**
      * Aplica um efeito defensivo que será consumido no próximo ataque.
      *
-     * @param effect efeito a aplicar
+     * @param effect efeito a aplicar (não pode ser nulo)
+     * @throws NullPointerException se o efeito for nulo
      */
-    public void applyEffect(Effect effect) { this.activeEffect = effect; }
+    public void applyEffect(Effect effect) {
+        this.activeEffect = Objects.requireNonNull(effect, "O efeito não pode ser nulo.");
+    }
 
     /** Remove o efeito defensivo ativo, se houver. */
     public void clearEffect() { this.activeEffect = null; }

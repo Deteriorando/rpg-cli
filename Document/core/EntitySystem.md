@@ -30,6 +30,9 @@ Cada atributo gerencia os seus próprios valores e tem um intervalo válido:
 | Dano          | 10     | 120    |
 | Multiplicador | 1      | 10     |
 
+Os três valores precisam ser finitos: `NaN` e infinito são recusados com
+`IllegalArgumentException`, tanto na criação quanto nas alterações.
+
 ### Criação e alteração de valores
 
 Os limites se comportam de forma diferente na criação e depois dela:
@@ -43,15 +46,18 @@ Os limites se comportam de forma diferente na criação e depois dela:
     tem os métodos `takeDamage` e `regenerate`, que passam por essa mesma regra.
   - Dano e Multiplicador: valores abaixo do mínimo lançam
     `IllegalArgumentException`, e valores acima do máximo são cortados para o máximo.
+  - Os três recusam `NaN` e infinito com `IllegalArgumentException`.
 
 ### Comportamentos
 
 - **Ataque:** causa o dano da entidade. Existe 30% de chance de acerto
   crítico, em que o dano é multiplicado pelo multiplicador. O sorteio fica no
-  `ChanceRoller`. O ataque devolve um `AttackResult` (o dano causado e se foi
-  crítico), e quem mostra isso na tela é o presenter, não a entidade.
+  `ChanceRoller`. O alvo não pode ser nulo. O ataque devolve um `AttackResult`
+  (o dano causado e se foi crítico), e quem mostra isso na tela é o presenter,
+  não a entidade.
 - **Efeito:** se o alvo tiver um efeito ativo (como a postura defensiva), ele
-  reduz o dano recebido uma única vez e depois é removido.
+  reduz o dano recebido uma única vez e depois é removido. O efeito aplicado
+  não pode ser nulo; para remover um efeito ativo existe `clearEffect()`.
 - **Regeneração:** existe 30% de chance de o valor da regeneração ser
   multiplicado pelo multiplicador. O valor calculado é somado à vida (que nunca
   passa de 2200) e devolvido. Quando o inimigo regenera, a regeneração entra em

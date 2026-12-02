@@ -37,16 +37,19 @@ propriedades ficam em um conjunto (`Set`), então não podem ser repetidas.
 
 ### Regras e validações
 
-Um item pode ter várias propriedades juntas, mas nunca todas, e algumas
-combinações são proibidas. As regras são conferidas na criação do item, e uma
+Um item pode ter várias propriedades juntas, desde que respeite as
+combinações abaixo. As regras são conferidas na criação do item, e uma
 violação lança `IllegalArgumentException`:
 
-- `CONSUMABLE`, `EQUIPPABLE` e `KEY_ITEM` não podem estar juntas no mesmo item.
+- `CONSUMABLE`, `EQUIPPABLE` e `KEY_ITEM` são exclusivas: o item pode ter
+  **no máximo uma** delas.
 - `NON_DROPPABLE` não pode estar junta com `TRADABLE`.
 - Um item `STACKABLE` precisa ter limite de pilha maior ou igual a 1.
 - O limite de pilha nunca pode ser negativo.
 
-Passar `null` no lugar da lista de propriedades lança `NullPointerException`.
+O id, o nome, a descrição, o tipo e a lista de propriedades são
+obrigatórios. Passar `null` em qualquer um deles, ou uma propriedade nula
+dentro da lista, lança `NullPointerException`.
 
 ### Itens e inventário
 

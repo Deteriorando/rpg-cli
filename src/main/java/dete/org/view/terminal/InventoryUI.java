@@ -24,15 +24,15 @@ public class InventoryUI {
             return;
         }
 
-        for (int i = 0; i < slots.size(); i++) {
-            Inventory.InventorySlot slot = slots.get(i);
+        for (int slotIndex = 0; slotIndex < slots.size(); slotIndex++) {
+            Inventory.InventorySlot slot = slots.get(slotIndex);
             Item item = slot.getItem();
 
             String stack = item.hasProperty(ItemProperties.STACKABLE)
                     ? " (x" + slot.getQuantity() + "/" + item.getMaxStackSize() + ")"
                     : "";
 
-            println((i + 1) + " - " + item.getName() + stack + " [" + item.getType().name() + "]");
+            println((slotIndex + 1) + " - " + item.getName() + stack + " [" + item.getType().name() + "]");
         }
     }
 

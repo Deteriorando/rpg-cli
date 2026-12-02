@@ -2,15 +2,18 @@ package dete.org.core.inventory;
 
 import dete.org.core.entity.Entity;
 
+import java.util.Collections;
 import java.util.EnumSet;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
-import java.util.Arrays;
-import java.util.Collections;
 
 /**
- * Properties are using a Set collection so they are not duplicated
+ * Base abstrata de todo item do jogo.
+ *
+ * <p>Guarda a identidade do item, o tipo, as propriedades e o limite de
+ * pilha. Cada item concreto implementa {@link #use(Entity)} com o próprio
+ * efeito. As regras estão em {@code Document/core/Items.md}.</p>
  */
 public abstract class Item {
     private final String id;
@@ -20,15 +23,31 @@ public abstract class Item {
     private final Set<ItemProperties> properties;
     private final int maxStackSize;
 
+    /**
+     * Cria um item com os dados fixos e as propriedades informadas.
+     *
+     * @param id           identificador do item; é guardado em maiúsculas
+     * @param name         nome mostrado ao jogador
+     * @param description  descrição mostrada ao jogador
+     * @param type         categoria do item
+     * @param maxStackSize limite de unidades por slot
+     * @param property     propriedades do item
+     * @throws NullPointerException     se id, nome, descrição, tipo, lista de
+     *                                  propriedades ou uma propriedade for nula
+     * @throws IllegalArgumentException se as propriedades ou o limite de pilha
+     *                                  forem inválidos
+     */
     public Item(String id, String name, String description, ItemType type, int maxStackSize, ItemProperties... property) {
-        this.id = id.toUpperCase(Locale.ROOT);
-        this.name = name;
-        this.description = description;
-        this.type = type;
+        this.id = Objects.requireNonNull(id, "O id não pode ser nulo.").toUpperCase(Locale.ROOT);
+        this.name = Objects.requireNonNull(name, "O nome não pode ser nulo.");
+        this.description = Objects.requireNonNull(description, "A descrição não pode ser nula.");
+        this.type = Objects.requireNonNull(type, "O tipo não pode ser nulo.");
         this.properties = EnumSet.noneOf(ItemProperties.class);
 
         Objects.requireNonNull(property, "Não pode haver propriedades nulas!");
-        this.properties.addAll(Arrays.asList(property));
+        for (ItemProperties itemProperty : property) {
+            this.properties.add(Objects.requireNonNull(itemProperty, "A propriedade não pode ser nula."));
+        }
 
         validateProperties();
         validateMaxStackSize(maxStackSize);
@@ -36,6 +55,12 @@ public abstract class Item {
         this.maxStackSize = maxStackSize;
     }
 
+    /**
+     * Informa se o item possui a propriedade pedida.
+     *
+     * @param property propriedade a consultar
+     * @return {@code true} se a propriedade estiver presente
+     */
     public boolean hasProperty(ItemProperties property) {
         return this.properties.contains(property);
     }
@@ -62,13 +87,11 @@ public abstract class Item {
     }
 
     private void validateProperties() {
-        if (hasProperty(ItemProperties.CONSUMABLE)
-                && hasProperty(ItemProperties.EQUIPPABLE)
-                && hasProperty(ItemProperties.KEY_ITEM)) {
-            throw new IllegalArgumentException("Você não pode colocar "
+        if (hasMoreThanOneExclusiveProperty()) {
+            throw new IllegalArgumentException("Um item pode ter no máximo uma das propriedades "
                     + ItemProperties.CONSUMABLE + ", "
                     + ItemProperties.EQUIPPABLE + " e "
-                    + ItemProperties.KEY_ITEM + " juntas!");
+                    + ItemProperties.KEY_ITEM + ".");
         }
 
         if (hasProperty(ItemProperties.NON_DROPPABLE) && hasProperty(ItemProperties.TRADABLE)) {
@@ -76,6 +99,20 @@ public abstract class Item {
                     + ItemProperties.NON_DROPPABLE + " não pode estar junta com a "
                     + ItemProperties.TRADABLE + ".");
         }
+    }
+
+    private boolean hasMoreThanOneExclusiveProperty() {
+        int exclusivePropertyCount = 0;
+        if (hasProperty(ItemProperties.CONSUMABLE)) {
+            exclusivePropertyCount++;
+        }
+        if (hasProperty(ItemProperties.EQUIPPABLE)) {
+            exclusivePropertyCount++;
+        }
+        if (hasProperty(ItemProperties.KEY_ITEM)) {
+            exclusivePropertyCount++;
+        }
+        return exclusivePropertyCount > 1;
     }
 
     private void validateMaxStackSize(int maxStackSize) {

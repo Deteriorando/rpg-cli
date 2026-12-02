@@ -59,7 +59,8 @@ organiza itens em slots. Quem a possui e decide o seu tamanho é o `Player`
 
 - Consultas: countOf devolve quantas unidades de um item o jogador possui
   (somando todos os slots), e contains verifica se ele possui pelo menos
-  uma certa quantidade.
+  uma certa quantidade. As duas recusam item nulo; contains também recusa
+  quantidade menor ou igual a zero.
 
 - Identificação de itens: dois slots contêm "o mesmo item" quando têm o mesmo
   id (String), e não quando são a mesma instância em memória.
@@ -74,8 +75,12 @@ organiza itens em slots. Quem a possui e decide o seu tamanho é o `Player`
 O sistema substituiu mensagens impressas no console por exceções customizadas e nativas para garantir
 um fluxo robusto de tratamento de erros:
 
+- Limite de slots: o construtor recusa um limite negativo com
+  IllegalArgumentException. Zero é permitido: é um inventário válido que
+  recusa qualquer item.
 - Validação de Nulos e Quantidades: Lança IllegalArgumentException caso haja tentativa de adicionar ou
-  remover itens nulos ou quantidades menores/iguais a zero.
+  remover itens nulos ou quantidades menores/iguais a zero. As consultas
+  countOf e contains seguem a mesma regra.
 - Controle de Capacidade: Lança InventoryFullException quando o jogador tenta adicionar itens e a quantidade
   total não cabe nos slots disponíveis (canAdd permite verificar isso antes, sem lançar exceção).
 - Remoção Inválida: Lança IllegalStateException quando se tenta remover mais itens do que o jogador possui.
@@ -126,8 +131,9 @@ normais do jogo, como a mochila cheia.
 | `hasItem(item, qtd)`              | Confere se o jogador possui a quantidade     | `true` ou `false`                                                |
 | `getInventorySlots()`             | Visão somente leitura dos slots              | Lista de `InventorySlot`                                         |
 
-No `dropItem`, a checagem de `NON_DROPPABLE` vem primeiro, e só depois a de
-quantidade.
+No `dropItem`, item nulo e quantidade menor ou igual a zero são erros de
+programação e lançam `IllegalArgumentException`. Depois dessa validação, a
+checagem de `NON_DROPPABLE` vem antes da checagem de quantidade possuída.
 
 Exemplo:
 

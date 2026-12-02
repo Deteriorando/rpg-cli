@@ -35,9 +35,14 @@ public class Inventory {
     /**
      * Cria um inventário vazio.
      *
-     * @param slotLimit quantidade máxima de slots do inventário
+     * @param slotLimit quantidade máxima de slots do inventário; pode ser zero,
+     *                  mas não pode ser negativo
+     * @throws IllegalArgumentException se o limite de slots for negativo
      */
     public Inventory(int slotLimit) {
+        if (slotLimit < 0) {
+            throw new IllegalArgumentException("O limite de slots não pode ser negativo.");
+        }
         this.slotLimit = slotLimit;
     }
 
@@ -129,10 +134,13 @@ public class Inventory {
      * Conta quantas unidades do item o inventário tem, somando todos os
      * slots.
      *
-     * @param item item a contar
+     * @param item item a contar (não pode ser nulo)
      * @return total de unidades encontradas
+     * @throws IllegalArgumentException se o item for nulo
      */
     public long countOf(Item item) {
+        validateItem(item);
+
         long totalQuantity = 0;
         for (InventorySlot slot : slots) {
             if (isSameItem(slot, item)) {
@@ -145,11 +153,14 @@ public class Inventory {
     /**
      * Informa se o inventário tem pelo menos a quantidade pedida do item.
      *
-     * @param item     item a verificar
-     * @param quantity quantidade mínima procurada
+     * @param item     item a verificar (não pode ser nulo)
+     * @param quantity quantidade mínima procurada (maior que zero)
      * @return {@code true} se o inventário tiver a quantidade pedida
+     * @throws IllegalArgumentException se o item for nulo ou a quantidade
+     *                                  não for maior que zero
      */
     public boolean contains(Item item, int quantity) {
+        validateItem(item, quantity);
         return countOf(item) >= quantity;
     }
 
@@ -163,10 +174,14 @@ public class Inventory {
         return Collections.unmodifiableList(slots);
     }
 
-    private void validateItem(Item item, int quantity) {
+    private void validateItem(Item item) {
         if (item == null) {
             throw new IllegalArgumentException("O item não pode ser nulo.");
         }
+    }
+
+    private void validateItem(Item item, int quantity) {
+        validateItem(item);
         if (quantity <= 0) {
             throw new IllegalArgumentException("A quantidade deve ser maior que zero.");
         }
