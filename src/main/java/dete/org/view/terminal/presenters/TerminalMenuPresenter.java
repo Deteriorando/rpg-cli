@@ -9,7 +9,7 @@ import dete.org.core.input.PlayerInput;
 import dete.org.core.presenters.MenuPresenter;
 import dete.org.view.terminal.MenuIU;
 import dete.org.view.terminal.TerminalUI;
-import dete.org.view.terminal.tui.CombatTuiController;
+import dete.org.view.terminal.tui.controller.CombatTuiController;
 
 /**
  * Implementação terminal do {@link MenuPresenter}.
@@ -42,7 +42,7 @@ public class TerminalMenuPresenter implements MenuPresenter {
 
     @Override
     public void presenterRoundEnd() {
-        if (CombatTuiController.isActive()) {
+        if (CombatTuiController.isClassicMode()) {
             MenuIU.combateDividerMessage();
             TerminalUI.pause(input);
         }

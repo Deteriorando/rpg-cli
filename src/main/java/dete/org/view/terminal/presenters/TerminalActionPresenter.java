@@ -7,7 +7,7 @@ import dete.org.core.entity.entities.Enemy;
 import dete.org.core.presenters.CombatPresenter;
 import dete.org.view.terminal.CombatUI;
 import dete.org.view.terminal.MenuIU;
-import dete.org.view.terminal.tui.CombatTuiController;
+import dete.org.view.terminal.tui.controller.CombatTuiController;
 
 /**
  * Implementação de {@link CombatPresenter} para a interface de terminal.

@@ -6,7 +6,7 @@ import dete.org.core.inventory.Item;
 import dete.org.core.inventory.ItemType;
 import dete.org.core.presenters.InventoryPresenter;
 import dete.org.view.terminal.InventoryUI;
-import dete.org.view.terminal.tui.CombatTuiController;
+import dete.org.view.terminal.tui.controller.CombatTuiController;
 
 /**
  * Implementação terminal do {@link InventoryPresenter}.
@@ -18,7 +18,7 @@ public class TerminalInventoryPresenter implements InventoryPresenter {
 
     @Override
     public void presenterAskItemNumber() {
-        if (CombatTuiController.isActive()) {
+        if (CombatTuiController.isClassicMode()) {
             InventoryUI.askItemNumberMessage();
         }
     }
