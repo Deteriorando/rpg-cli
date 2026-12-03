@@ -40,7 +40,7 @@ e esperta.
 
 ### 2. Limite de tamanho de classe
 
-- Uma classe tem **no máximo 250 linhas**. O Javadoc **não conta**
+- Uma classe tem **no máximo entre 250 a 350 linhas**. O Javadoc **não conta**
   nessa contagem: ele é descontado.
 - Se o arquivo passar disso, a solução é **dividir por
   responsabilidade**, não comprimir o código.
@@ -165,7 +165,7 @@ o achado** e só corrige se isso for pedido.
 ## Checklist antes de entregar
 
 - [ ] Cada classe tem uma responsabilidade só.
-- [ ] Nenhuma classe passa de 250 linhas.
+- [ ] Nenhuma classe passa de 250 a 350 linhas.
 - [ ] Métodos tendem a ficar em até 60 linhas; os que passam
   estão bem distribuídos e legíveis.
 - [ ] Nenhum nome abstrato ou abreviado, nem em `for`.
